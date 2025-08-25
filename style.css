@@ -1,0 +1,227 @@
+/* 🌍 General */
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to top, #4facfe, #00f2fe);
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+/* 🌟 Header */
+header {
+  padding: 20px;
+}
+header h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+}
+header p {
+  font-size: 1.2rem;
+  margin-top: 5px;
+}
+
+/* 🎨 Scene */
+.scene {
+  position: relative;
+  flex-grow: 1;
+}
+
+/* ☀️ Sun */
+.sun {
+  position: absolute;
+  top: 50px;
+  right: 80px;
+  width: 100px;
+  height: 100px;
+  background: yellow;
+  border-radius: 50%;
+  animation: spin 20s linear infinite;
+  box-shadow: 0 0 30px rgba(255, 255, 0, 0.6);
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ☁️ Clouds */
+.cloud {
+  position: absolute;
+  width: 120px;
+  height: 60px;
+  background: white;
+  border-radius: 50px;
+  filter: blur(1px);
+  animation: moveClouds 25s linear infinite;
+}
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+.cloud::before {
+  width: 60px; height: 60px;
+  left: -30px; top: 0;
+}
+.cloud::after {
+  width: 80px; height: 80px;
+  right: -40px; top: -20px;
+}
+.cloud1 { top: 80px; left: -150px; animation-delay: 0s; }
+.cloud2 { top: 150px; left: -300px; animation-delay: 10s; }
+
+@keyframes moveClouds {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(120vw); }
+}
+
+/* 👤 Character */
+.character {
+  position: absolute;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.head {
+  width: 80px;
+  height: 80px;
+  background: peachpuff;
+  border-radius: 50%;
+  margin: 0 auto;
+  position: relative;
+}
+.head::before {
+  content: "";
+  position: absolute;
+  width: 12px; height: 12px;
+  background: black; border-radius: 50%;
+  top: 25px; left: 18px;
+}
+.head::after {
+  content: "";
+  position: absolute;
+  width: 12px; height: 12px;
+  background: black; border-radius: 50%;
+  top: 25px; right: 18px;
+}
+.body {
+  width: 60px;
+  height: 100px;
+  background: dodgerblue;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+.arm {
+  width: 20px; height: 70px;
+  background: dodgerblue;
+  position: absolute;
+  top: 100px;
+}
+.arm.left {
+  left: -30px;
+  transform-origin: top;
+  animation: wave 2s infinite alternate;
+}
+.arm.right { right: -30px; }
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(30deg); }
+}
+.leg {
+  width: 20px; height: 80px;
+  background: black;
+  position: absolute;
+  bottom: -80px;
+}
+.leg.left { left: 10px; }
+.leg.right { right: 10px; }
+
+/* 📩 Footer */
+footer {
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.9rem;
+}
+header h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, #ff6a00, #ee0979, #4facfe, #00f2fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 5s linear infinite;
+  background-size: 300% 300%;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+.character:hover {
+  animation: float 2s ease-in-out infinite;
+}
+@keyframes float {
+  0% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-15px); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+body {
+  background: linear-gradient(270deg, #4facfe, #00f2fe, #43e97b, #38f9d7);
+  background-size: 600% 600%;
+  animation: backgroundShift 12s ease infinite;
+}
+@keyframes backgroundShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.glow-btn {
+  padding: 10px 25px;
+  font-size: 1rem;
+  color: white;
+  background: transparent;
+  border: 2px solid cyan;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.glow-btn:hover {
+  background: cyan;
+  color: black;
+  box-shadow: 0 0 20px cyan, 0 0 40px cyan;
+}
+.head::before, .head::after {
+  animation: blink 4s infinite;
+}
+@keyframes blink {
+  0%, 90%, 100% { height: 12px; }
+  95% { height: 2px; }
+}
+.character {
+  animation: bounceIn 1s ease-out;
+}
+@keyframes bounceIn {
+  0% { transform: translate(-50%, 200px); opacity: 0; }
+  60% { transform: translate(-50%, -30px); opacity: 1; }
+  100% { transform: translate(-50%, 0); }
+}
+.glow-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  color: white;
+  background: transparent;
+  border: 2px solid cyan;
+  border-radius: 30px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.glow-btn:hover {
+  background: cyan;
+  color: black;
+  box-shadow: 0 0 20px cyan, 0 0 40px cyan;
+}
